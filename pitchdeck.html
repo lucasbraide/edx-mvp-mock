@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Génio — Aprenda mais. Em menos tempo.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0E0E0E;
+    --paper: #F5F1EB;
+    --cream: #EDE8DF;
+    --accent: #2D6A4F;
+    --accent-light: #74C69D;
+    --gold: #C9A84C;
+    --red: #C1392B;
+    --muted: #6B6560;
+    --border: rgba(14,14,14,0.12);
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HEADER / NAV ── */
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: rgba(245,241,235,0.92);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .logo span { color: var(--accent); }
+
+  nav-links { display: flex; gap: 32px; }
+
+  .nav-cta {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 10px 22px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-right: 1px solid var(--border);
+  }
+
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(52px, 5.5vw, 80px);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 420px;
+    margin-bottom: 48px;
+  }
+
+  .hero-sub strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .cta-group { display: flex; gap: 16px; align-items: center; }
+
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 16px 32px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #1d4d38; transform: translateY(-1px); }
+
+  .btn-ghost {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+  .btn-ghost:hover { color: var(--ink); }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '"';
+    font-family: var(--serif);
+    font-size: 300px;
+    color: var(--border);
+    position: absolute;
+    top: -60px;
+    left: 20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .stat-cell {
+    background: var(--cream);
+    padding: 36px 32px;
+    position: relative;
+  }
+
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .stat-number.green { color: var(--accent); }
+  .stat-number.gold { color: var(--gold); }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* ── MANIFESTO ── */
+  .manifesto {
+    padding: 120px 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .manifesto-tag {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .manifesto h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 58px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+
+  .manifesto h2 em { font-style: italic; color: var(--accent); }
+
+  .manifesto p {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.75;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* ── PROBLEMA ── */
+  .problema {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .problema-left {
+    padding: 80px 60px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.5;
+  }
+
+  .problema-left h2 {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 32px;
+  }
+
+  .problem-list { list-style: none; }
+
+  .problem-list li {
+    padding: 20px 0;
+    border-top: 1px solid rgba(245,241,235,0.1);
+    font-size: 15px;
+    color: rgba(245,241,235,0.7);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .problem-list li .num {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--red);
+    opacity: 0.8;
+    min-width: 28px;
+    margin-top: -2px;
+  }
+
+  .problema-right {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .pull-quote {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+    margin-bottom: 24px;
+    padding-left: 24px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .pull-source {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-left: 24px;
+  }
+
+  .data-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    padding: 10px 18px;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 40px;
+  }
+
+  .data-pill strong { color: var(--ink); font-weight: 500; }
+
+  /* ── SOLUÇÃO ── */
+  .solucao {
+    padding: 120px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .solucao-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 72px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .solucao-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(40px, 4.5vw, 64px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -1.5px;
+    max-width: 520px;
+  }
+
+  .solucao-header h2 em { font-style: italic; color: var(--accent); }
+
+  .solucao-header p {
+    max-width: 320px;
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 300;
+    line-height: 1.65;
+    text-align: right;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .feature {
+    background: var(--paper);
+    padding: 48px 40px;
+    transition: background 0.25s;
+  }
+
+  .feature:hover { background: var(--cream); }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 22px;
+  }
+
+  .feature h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+
+  .feature p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── COMO FUNCIONA ── */
+  .como {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 120px 60px;
+  }
+
+  .como-header { margin-bottom: 80px; }
+
+  .como-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .como-header p {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 40px;
+    right: 40px;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .step-item { position: relative; }
+
+  .step-dot {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--accent);
+    margin-bottom: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-item:first-child .step-dot { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .step-title {
+    font-weight: 500;
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ── PERFIS ── */
+  .perfis {
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .perfil {
+    padding: 80px 60px;
+    border-right: 1px solid var(--border);
+  }
+  .perfil:last-child { border-right: none; }
+
+  .perfil-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 40px;
+    margin-bottom: 28px;
+  }
+
+  .tag-gap { background: #fdecea; color: var(--red); }
+  .tag-potencial { background: #e8f5ee; color: var(--accent); }
+
+  .perfil h3 {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  .perfil p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 32px;
+  }
+
+  .perfil-list { list-style: none; }
+
+  .perfil-list li {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    line-height: 1.5;
+  }
+
+  .perfil-list li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── CONTEÚDO ── */
+  .conteudo {
+    padding: 120px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .conteudo-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .conteudo-left h2 {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+
+  .conteudo-left p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  .format-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .format-card {
+    background: var(--paper);
+    padding: 36px 28px;
+  }
+
+  .format-emoji { font-size: 28px; margin-bottom: 16px; display: block; }
+
+  .format-card h4 {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .format-card p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .subject-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .subject-pill {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    border-radius: 40px;
+    font-size: 13px;
+    color: var(--muted);
+    background: var(--paper);
+  }
+
+  .subject-pill.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* ── DASHBOARD ── */
+  .dashboard-section {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 120px 60px;
+    border-bottom: 1px solid rgba(245,241,235,0.1);
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .dashboard-grid h2 {
+    font-family: var(--serif);
+    font-size: clamp(38px, 4vw, 56px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+
+  .dashboard-grid h2 em { font-style: italic; color: var(--accent-light); }
+
+  .dashboard-grid p {
+    font-size: 16px;
+    color: rgba(245,241,235,0.6);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 40px;
+  }
+
+  .dash-features { list-style: none; }
+
+  .dash-features li {
+    padding: 16px 0;
+    border-top: 1px solid rgba(245,241,235,0.08);
+    font-size: 14px;
+    color: rgba(245,241,235,0.7);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .dash-features li .icon { color: var(--accent-light); flex-shrink: 0; }
+
+  .mock-dashboard {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    padding: 28px;
+  }
+
+  .mock-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .mock-title { font-size: 14px; font-weight: 500; }
+  .mock-badge {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: rgba(116,198,157,0.15);
+    color: var(--accent-light);
+    border-radius: 40px;
+  }
+
+  .mock-student {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .mock-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-weight: 900;
+    font-size: 16px;
+    color: #fff;
+  }
+
+  .mock-name { font-size: 14px; font-weight: 500; }
+  .mock-serie { font-size: 12px; color: rgba(245,241,235,0.4); }
+
+  .mock-bars { display: flex; flex-direction: column; gap: 12px; }
+
+  .mock-bar-row { display: grid; grid-template-columns: 100px 1fr 40px; gap: 12px; align-items: center; }
+
+  .mock-bar-label { font-size: 12px; color: rgba(245,241,235,0.5); }
+
+  .mock-bar-track {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .mock-bar-fill { height: 100%; border-radius: 3px; }
+
+  .mock-bar-pct { font-size: 12px; color: rgba(245,241,235,0.5); text-align: right; }
+
+  .mock-insight {
+    margin-top: 20px;
+    padding: 14px 16px;
+    background: rgba(116,198,157,0.08);
+    border: 1px solid rgba(116,198,157,0.15);
+    border-radius: 6px;
+    font-size: 12px;
+    color: rgba(245,241,235,0.6);
+    line-height: 1.55;
+  }
+
+  .mock-insight strong { color: var(--accent-light); font-weight: 500; }
+
+  /* ── MVPS / RESULTADOS ── */
+  .resultados {
+    padding: 120px 60px;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .resultados h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .resultados p {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 520px;
+    margin: 0 auto 72px;
+  }
+
+  .result-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    text-align: left;
+  }
+
+  .result-cell {
+    background: var(--paper);
+    padding: 40px 36px;
+  }
+
+  .result-number {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .result-label {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+
+  /* ── PLANOS ── */
+  .planos {
+    background: var(--cream);
+    padding: 120px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .planos-header { text-align: center; margin-bottom: 72px; }
+
+  .planos-header h2 {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .planos-header p {
+    font-size: 16px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .planos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .plano {
+    background: var(--paper);
+    padding: 48px 40px;
+  }
+
+  .plano.destaque {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .plano-name {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--muted);
+  }
+
+  .plano.destaque .plano-name { color: var(--accent-light); }
+
+  .plano-price {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .plano-per {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .plano.destaque .plano-per { color: rgba(245,241,235,0.5); }
+
+  .plano-features { list-style: none; }
+
+  .plano-features li {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 11px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+
+  .plano.destaque .plano-features li { color: rgba(245,241,235,0.7); border-color: rgba(245,241,235,0.08); }
+
+  .plano-features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 500;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .plano.destaque .plano-features li::before { color: var(--accent-light); }
+
+  .plano-btn {
+    display: block;
+    text-align: center;
+    margin-top: 32px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .plano-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .plano.destaque .plano-btn {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .plano.destaque .plano-btn:hover { background: #1d4d38; border-color: #1d4d38; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    padding: 160px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-final::before {
+    content: 'Génio';
+    font-family: var(--serif);
+    font-size: 300px;
+    font-weight: 900;
+    color: var(--border);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -8px;
+  }
+
+  .cta-final h2 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 5vw, 76px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-final h2 em { font-style: italic; color: var(--accent); }
+
+  .cta-final p {
+    font-size: 18px;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 0 auto 48px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cta-final-btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 20px 48px;
+    border-radius: 2px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    position: relative;
+    z-index: 1;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .cta-final-btn:hover { background: #1d4d38; transform: translateY(-2px); }
+
+  .cta-sub {
+    display: block;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .footer-logo span { color: var(--accent); }
+
+  footer p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* ── ANIMAÇÕES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow  { animation: fadeUp 0.6s ease both; }
+  .hero-headline { animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-sub      { animation: fadeUp 0.7s 0.2s ease both; }
+  .cta-group     { animation: fadeUp 0.7s 0.3s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    .hero, .problema, .perfis, .dashboard-grid { grid-template-columns: 1fr; }
+    .hero-left, .hero-right, .problema-left, .problema-right,
+    .perfil, .conteudo, .como, .resultados, .planos,
+    .solucao, .cta-final, .dashboard-section { padding: 60px 24px; }
+    .features, .result-grid, .planos-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .solucao-header { flex-direction: column; align-items: flex-start; }
+    .solucao-header p { text-align: left; }
+    .conteudo-grid { grid-template-columns: 1fr; gap: 40px; }
+    .format-cards { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">Gén<span>io</span></a>
+  <a href="#comecar" class="nav-cta">Começar agora</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Tecnologia educacional · Brasil</div>
+    <h1 class="hero-headline">
+      Seu filho<br>aprende <em>mais.</em><br>Em menos<br>tempo.
+    </h1>
+    <p class="hero-sub">
+      <strong>2 horas por dia.</strong> Sem sair de casa. Com um tutor de inteligência artificial que aprende com o seu filho — e ensina do jeito certo pra ele.
+    </p>
+    <div class="cta-group">
+      <a href="#comecar" class="btn-primary">Experimente grátis</a>
+      <a href="#como-funciona" class="btn-ghost">Ver como funciona →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-cell">
+        <div class="stat-number green">2×</div>
+        <div class="stat-label">mais aprendizado no mesmo período de tempo</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">2h</div>
+        <div class="stat-label">por dia são suficientes com método personalizado</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number gold">100%</div>
+        <div class="stat-label">alinhado à BNCC e ao currículo da escola</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-number">1:1</div>
+        <div class="stat-label">tutor exclusivo para cada aluno, sem fila, sem espera</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section class="manifesto">
+  <div class="manifesto-tag">Nossa convicção</div>
+  <h2>A escola não consegue<br>ver <em>cada filho</em> como ele é.</h2>
+  <p>Um professor para 35 alunos não tem como ensinar cada criança no ritmo, no estilo e no nível certo para ela. Não é culpa de ninguém — é estrutural. O Génio resolve exatamente isso: um tutor de IA que conhece profundamente o seu filho e cria o caminho mais rápido para o domínio real de cada conteúdo.</p>
+</section>
+
+<!-- PROBLEMA -->
+<section class="problema">
+  <div class="problema-left">
+    <div class="section-label">O diagnóstico</div>
+    <h2>A educação<br>parou no tempo.</h2>
+    <ul class="problem-list">
+      <li>
+        <span class="num">65ª</span>
+        <span>O Brasil ficou na 65ª posição em matemática no PISA 2022 — entre 81 países avaliados. Décadas de one-size-fits-all produziram esse resultado.</span>
+      </li>
+      <li>
+        <span class="num">35</span>
+        <span>Em média, um professor divide sua atenção entre 35 alunos por vez. Personalização real é matematicamente impossível nesse modelo.</span>
+      </li>
+      <li>
+        <span class="num">6h</span>
+        <span>São seis horas diárias na escola, mas grande parte é tempo desperdiçado esperando os outros, revisando o que já sabe, ou travando no que ninguém explica direito.</span>
+      </li>
+    </ul>
+  </div>
+  <div class="problema-right">
+    <blockquote class="pull-quote">"Alunos com tutoria 1:1 superam em até 2 desvios padrão o desempenho médio da sala de aula."</blockquote>
+    <div class="pull-source">Benjamin Bloom · Sigma 2.0 Problem · 1984</div>
+    <div class="data-pill">
+      <strong>O problema existe há 40 anos.</strong> A IA finalmente resolve.
+    </div>
+  </div>
+</section>
+
+<!-- SOLUÇÃO -->
+<section class="solucao">
+  <div class="solucao-header">
+    <h2>Tudo que<br>o seu filho<br><em>precisa.</em></h2>
+    <p>Diagnóstico preciso, trilha personalizada, conteúdo em múltiplos formatos e acompanhamento em tempo real — tudo integrado numa plataforma desenhada para crianças brasileiras.</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="feature-icon">🎯</div>
+      <h3>Diagnóstico inteligente</h3>
+      <p>Em 15 minutos, o Génio mapeia exatamente onde seu filho está — por habilidade, por disciplina, por série. Não avalia para punir: avalia para entender.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🌳</div>
+      <h3>Trilha personalizada</h3>
+      <p>Uma árvore de conhecimento gerada pela IA, única para cada aluno. Começa pelos gaps e empurra para além do esperado para a série — sem esperar o resto da turma.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🤖</div>
+      <h3>Tutor de IA 1:1</h3>
+      <p>Não é chatbot, não é lista de exercício. É um tutor que explica, pergunta, detecta onde o raciocínio falhou e adapta a abordagem em tempo real.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📚</div>
+      <h3>Conteúdo em vídeo, texto e áudio</h3>
+      <p>Cada conceito é ensinado em múltiplos formatos, com exemplos do contexto brasileiro. O sistema escolhe o formato que funciona melhor para aquele aluno.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">📊</div>
+      <h3>Dashboard para os pais</h3>
+      <p>Progresso em tempo real, recomendações semanais da IA e alertas quando o filho precisa de atenção especial. Você sabe exatamente o que seu filho está aprendendo.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">🏫</div>
+      <h3>100% alinhado à BNCC</h3>
+      <p>Complementa — não substitui — a escola. Cada tópico é mapeado às habilidades da Base Nacional Comum Curricular. A escola continua sendo a referência.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como" id="como-funciona">
+  <div class="como-header">
+    <div class="section-label" style="color:var(--muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px">Como funciona</div>
+    <h2>Simples para o aluno.<br>Poderoso por dentro.</h2>
+    <p>Em menos de 20 minutos, seu filho tem uma trilha de aprendizado completa, personalizada, pronta para começar.</p>
+  </div>
+  <div class="steps">
+    <div class="step-item">
+      <div class="step-dot">1</div>
+      <div class="step-title">Cadastro em 4 minutos</div>
+      <div class="step-desc">Você responde algumas perguntas sobre seu filho — série, escola, o que mais te preocupa. Simples e rápido.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot">2</div>
+      <div class="step-title">O tutor conhece o aluno</div>
+      <div class="step-desc">Uma conversa inicial leve: o que curte, como aprende melhor, qual matéria dá frio na barriga. O tutor se apresenta.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot">3</div>
+      <div class="step-title">Diagnóstico BNCC</div>
+      <div class="step-desc">15 minutos de diagnóstico adaptativo que mapeia precisamente o nível real do aluno por habilidade — sem pressão, sem nota.</div>
+    </div>
+    <div class="step-item">
+      <div class="step-dot">4</div>
+      <div class="step-title">Trilha gerada e pronto</div>
+      <div class="step-desc">A IA monta a trilha personalizada, a árvore de conhecimento aparece, e o aprendizado começa. Ciclo contínuo a partir daí.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFIS -->
+<section class="perfis">
+  <div class="perfil">
+    <div class="perfil-tag tag-gap">Para quem está com dificuldade</div>
+    <h3>Seu filho trava e<br>fica pra trás?</h3>
+    <p>Gaps acumulados ao longo dos anos travam o aprendizado atual. O Génio encontra exatamente onde o fio se rompeu e reconstrói de lá — sem julgamento, sem vergonha.</p>
+    <ul class="perfil-list">
+      <li>Diagnóstico preciso de pré-requisitos não dominados</li>
+      <li>Reforço cirúrgico no gap antes de avançar</li>
+      <li>Ritmo calibrado para consolidar antes de progredir</li>
+      <li>Alertas para os pais com recomendações específicas</li>
+    </ul>
+  </div>
+  <div class="perfil">
+    <div class="perfil-tag tag-potencial">Para quem tem potencial além</div>
+    <h3>Seu filho se entedia<br>e não é desafiado?</h3>
+    <p>Alunos que aprendem rápido ficam presos no ritmo médio da turma. O Génio avança séries à frente, aprofunda o raciocínio e extrai o máximo de quem tem capacidade para ir além.</p>
+    <ul class="perfil-list">
+      <li>Detecta domínio rapidamente e não repete o que já sabe</li>
+      <li>Avança além da série quando o aluno está pronto</li>
+      <li>Problemas que exigem raciocínio, não memorização</li>
+      <li>Sempre um passo além da zona de conforto</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTEÚDO -->
+<section class="conteudo">
+  <div class="conteudo-grid">
+    <div class="conteudo-left">
+      <h2>Conteúdo feito para o Brasil.</h2>
+      <p>Exemplos com futebol, culinária brasileira, paisagens do país. Linguagem adequada para cada faixa etária. Não é conteúdo genérico traduzido — é feito para crianças brasileiras.</p>
+      <div class="subject-row">
+        <span class="subject-pill active">Matemática</span>
+        <span class="subject-pill active">Português</span>
+        <span class="subject-pill">Ciências</span>
+        <span class="subject-pill">História</span>
+        <span class="subject-pill">Geografia</span>
+        <span class="subject-pill">Inglês</span>
+      </div>
+    </div>
+    <div>
+      <div class="format-cards">
+        <div class="format-card">
+          <span class="format-emoji">🎬</span>
+          <h4>Vídeo</h4>
+          <p>Aulas curtas de 3 a 8 minutos com professores especialistas. Direto ao ponto, sem enrolação.</p>
+        </div>
+        <div class="format-card">
+          <span class="format-emoji">📖</span>
+          <h4>Texto</h4>
+          <p>Explicações escritas adaptadas por faixa etária. Linguagem simples para os menores, mais técnica para os maiores.</p>
+        </div>
+        <div class="format-card">
+          <span class="format-emoji">🎧</span>
+          <h4>Áudio</h4>
+          <p>Revisões em podcast de 2 a 5 minutos. Ideal para revisar um conceito antes das questões ou no caminho para a escola.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PAIS -->
+<section class="dashboard-section">
+  <div class="dashboard-grid">
+    <div>
+      <h2>Você sempre sabe<br>o que está<br><em>acontecendo.</em></h2>
+      <p>Um dashboard em tempo real que traduz o progresso do seu filho em linguagem simples — não jargão pedagógico, não notas abstratas.</p>
+      <ul class="dash-features">
+        <li><span class="icon">→</span> Progresso por disciplina e por habilidade BNCC</li>
+        <li><span class="icon">→</span> Resumo semanal automático toda segunda-feira</li>
+        <li><span class="icon">→</span> Alerta imediato quando um gap crítico é identificado</li>
+        <li><span class="icon">→</span> Recomendações da IA: o que fazer em casa para apoiar</li>
+        <li><span class="icon">→</span> Comparativo de evolução semana a semana</li>
+      </ul>
+    </div>
+    <div class="mock-dashboard">
+      <div class="mock-header">
+        <div class="mock-title">Resumo desta semana</div>
+        <div class="mock-badge">Atualizado agora</div>
+      </div>
+      <div class="mock-student">
+        <div class="mock-avatar">M</div>
+        <div>
+          <div class="mock-name">Miguel</div>
+          <div class="mock-serie">6º ano · Escola Particular</div>
+        </div>
+      </div>
+      <div class="mock-bars">
+        <div class="mock-bar-row">
+          <div class="mock-bar-label">Matemática</div>
+          <div class="mock-bar-track"><div class="mock-bar-fill" style="width:78%;background:#74C69D"></div></div>
+          <div class="mock-bar-pct">78%</div>
+        </div>
+        <div class="mock-bar-row">
+          <div class="mock-bar-label">Português</div>
+          <div class="mock-bar-track"><div class="mock-bar-fill" style="width:61%;background:#74C69D"></div></div>
+          <div class="mock-bar-pct">61%</div>
+        </div>
+        <div class="mock-bar-row">
+          <div class="mock-bar-label">Frações</div>
+          <div class="mock-bar-track"><div class="mock-bar-fill" style="width:42%;background:#C9A84C"></div></div>
+          <div class="mock-bar-pct">42%</div>
+        </div>
+      </div>
+      <div class="mock-insight">
+        <strong>Recomendação desta semana:</strong> Miguel dominou divisão de inteiros mais rápido que o esperado. Já liberamos álgebra básica para ele explorar. Em frações, ele trava quando há denominadores diferentes — vale reforçar com exemplos práticos em casa.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTADOS -->
+<section class="resultados">
+  <h2>O que a ciência diz sobre tutoria 1:1</h2>
+  <p>Décadas de pesquisa em educação apontam na mesma direção. A IA finalmente torna possível o que antes era privilégio de poucos.</p>
+  <div class="result-grid">
+    <div class="result-cell">
+      <div class="result-number">2σ</div>
+      <div class="result-label">de vantagem de aprendizado com tutoria 1:1 versus sala de aula padrão (Bloom, 1984)</div>
+    </div>
+    <div class="result-cell">
+      <div class="result-number">4,2×</div>
+      <div class="result-label">mais aprendizado com plataformas adaptativas versus grupo de controle (estudo randomizado, Brasil, 2024)</div>
+    </div>
+    <div class="result-cell">
+      <div class="result-number">38%</div>
+      <div class="result-label">crescimento anual do mercado global de IA na educação (projeção 2033)</div>
+    </div>
+    <div class="result-cell">
+      <div class="result-number">27M</div>
+      <div class="result-label">alunos brasileiros no Ensino Fundamental aguardando uma solução como essa</div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANOS -->
+<section class="planos" id="comecar">
+  <div class="planos-header">
+    <h2>Comece hoje.</h2>
+    <p>Sem burocracia. Cancele quando quiser.</p>
+  </div>
+  <div class="planos-grid">
+    <div class="plano">
+      <div class="plano-name">Essencial</div>
+      <div class="plano-price">R$ 197</div>
+      <div class="plano-per">por mês · 1 aluno</div>
+      <ul class="plano-features">
+        <li>Diagnóstico BNCC completo</li>
+        <li>Trilha adaptativa de Matemática e Português</li>
+        <li>Tutor de IA ilimitado</li>
+        <li>Árvore de conhecimento</li>
+        <li>Dashboard para pais</li>
+      </ul>
+      <a href="#" class="plano-btn">Começar</a>
+    </div>
+    <div class="plano destaque">
+      <div class="plano-name">Completo · Mais popular</div>
+      <div class="plano-price">R$ 297</div>
+      <div class="plano-per">por mês · 1 aluno</div>
+      <ul class="plano-features">
+        <li>Tudo do Essencial</li>
+        <li>Conteúdo em vídeo, texto e áudio</li>
+        <li>Recomendações semanais da IA para pais</li>
+        <li>Alertas de gap em tempo real</li>
+        <li>Suporte prioritário</li>
+      </ul>
+      <a href="#" class="plano-btn">Começar</a>
+    </div>
+    <div class="plano">
+      <div class="plano-name">Família</div>
+      <div class="plano-price">R$ 397</div>
+      <div class="plano-per">por mês · até 3 alunos</div>
+      <ul class="plano-features">
+        <li>Tudo do Completo</li>
+        <li>Até 3 perfis de alunos</li>
+        <li>Dashboard unificado para a família</li>
+        <li>Relatório mensal detalhado</li>
+        <li>Acesso antecipado a novos conteúdos</li>
+      </ul>
+      <a href="#" class="plano-btn">Começar</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>O futuro do seu<br>filho começa com<br><em>2 horas por dia.</em></h2>
+  <p>Seu filho já tem potencial. O Génio encontra, desenvolve e comprova — com dados reais de aprendizado que você acompanha em tempo real.</p>
+  <a href="#comecar" class="cta-final-btn">Começar gratuitamente</a>
+  <span class="cta-sub">7 dias grátis · Sem cartão de crédito · Cancele quando quiser</span>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Gén<span>io</span></a>
+  <p>Tecnologia educacional feita no Brasil para o Brasil · Alinhado à BNCC</p>
+</footer>
+
+</body>
+</html>
